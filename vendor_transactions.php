@@ -10,9 +10,7 @@ if (isset($_POST['update_status'])) {
     $order_id = (int)$_POST['order_id'];
     $new_status = mysqli_real_escape_string($conn, $_POST['status']);
     
-    // Note: status is in orders table. Product status in products table. 
-    // The prompt says "Product Status Table: Name | Email | Address | Status | Update | Delete".
-    // This usually refers to orders containing this vendor's products.
+
     mysqli_query($conn, "UPDATE orders SET status='$new_status' WHERE id=$order_id");
     $msg = "Order status updated.";
 }
